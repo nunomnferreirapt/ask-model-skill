@@ -1,0 +1,9 @@
+{
+  "name": "ask-model",
+  "description": "Ask Codex, Mistral Vibe, Google Antigravity or a local Ollama model from inside Claude Code, in read-only headless mode, and get the answer back with Claude's own check beside it.",
+  "author": { "name": "Nuno Ferreira" },
+  "homepage": "https://github.com/nunomnferreirapt/ask-model-skill",
+  "repository": "https://github.com/nunomnferreirapt/ask-model-skill",
+  "license": "MIT",
+  "keywords": ["multi-model", "codex", "mistral", "gemini", "ollama", "second-opinion", "skill"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ask-model-skill",
+  "description": "One plugin: ask other models from inside Claude Code.",
+  "owner": {
+    "name": "Nuno Ferreira"
+  },
+  "plugins": [
+    {
+      "name": "ask-model",
+      "source": "./",
+      "description": "Second opinions from Codex, Mistral, Gemini and local models, read-only, checked by Claude."
+    }
+  ]
+}

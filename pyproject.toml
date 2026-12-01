@@ -1,0 +1,22 @@
+[project]
+name = "ask-model-skill"
+version = "0.1.0"
+description = "A Claude Code plugin that asks Codex, Mistral Vibe, Google Antigravity or a local Ollama model for a second opinion, read only, with Claude's check beside the answer."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Nuno Ferreira" }]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/nunomnferreirapt/ask-model-skill"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,4 @@
+#!/bin/bash
+# The ask-model command, on Claude Code's PATH while the plugin is enabled.
+S="$(cd "$(dirname "$0")/../skills/ask-model/scripts" && pwd)"
+exec /bin/bash "$S/ask.sh" "$@"

@@ -1,0 +1,21 @@
+# ask-model config. One "key = value" per line; lines starting with # are ignored.
+# The plugin never overwrites this file; an update leaves it as you set it.
+
+# Folders the cloud CLIs (codex, vibe, agy) may read. Each reads the folder it runs in, so it runs from the
+# current folder only when that folder is inside one listed here; from anywhere else it runs from the sandbox,
+# an empty folder. The sandbox sets where they start, not a wall: they can still open other files by full path.
+# Add one line per project folder, for example the folder with your own code. Never list your home folder or /.
+# trusted = ~/code
+
+# Where the cloud CLIs run when the current folder is not trusted. The default is the sandbox folder
+# beside this file; set it only to put the sandbox somewhere else.
+# sandbox = ~/somewhere/empty
+
+# The Ollama model used when you name none (pull it first: ollama pull qwen2.5-coder:7b).
+local_model = qwen2.5-coder:7b
+
+# Vibe stops a run once it has cost this many dollars.
+vibe_max_price = 0.50
+
+# Transcripts older than this many days are deleted on the next call; transcripts/kept/ is never pruned.
+transcript_days = 30
