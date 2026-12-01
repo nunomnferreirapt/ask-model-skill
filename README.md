@@ -50,6 +50,15 @@ The guards live in the runner script, not in the prompt, so no prompt can switch
 
 Every call has a wall-clock limit. No auto-approve flag appears anywhere. The cloud CLIs look first at the folder they run in, so the runner starts them in an empty sandbox folder unless you are in a folder you listed as trusted. The sandbox sets where they start, not what they can open: Codex and Antigravity can still read other files on the Mac by full path, and what they read goes to that vendor. When a question sits near files that must not leave the Mac, send it to `local`. The prompt itself is passed on the command line, so another user account on the same Mac could see it in the process list while a call runs.
 
+## What it runs, sends and fetches
+
+- **Runs:** one shell script, `skills/ask-model/scripts/ask.sh`, through the `ask-model` command. It runs the CLIs you installed yourself (`codex`, `vibe`, `agy`) and talks to Ollama on `localhost`. When a local call needs Ollama and it is not running, the script starts it, and it keeps running until you stop it (`pkill -f "ollama serve"`). It uses `python3`, `perl` and `curl` from the Mac. It installs nothing, and nothing in it runs unless you call it: no scheduled job, no hooks, no MCP server.
+- **Sends:** the prompt, to the provider you or Claude named: OpenAI through Codex, Mistral through Vibe, Google through Antigravity, each under your own account. A local call sends nothing off the Mac. Nothing is sent to me.
+- **Fetches:** nothing. The script downloads no code and no data.
+- **Writes:** in `~/.ask-model/` (or the folder `ASK_MODEL_HOME` names; see "Your files" below), plus `~/.ollama/serve.log` when it starts Ollama. Each vendor's CLI keeps its own sign-in and history in its own folder (`~/.codex`, `~/.vibe`, `~/.gemini`).
+
+[PRIVACY.md](PRIVACY.md) has the same in full.
+
 ## Install
 
 The full walk-through, from a new Mac to the first answer, is [docs/install-on-a-new-mac.md](docs/install-on-a-new-mac.md). In short:
@@ -77,6 +86,14 @@ ask-model status          # what is installed and signed in, the models, the cal
 ask-model models [provider]
 ask-model keep <transcript>
 ```
+
+## Three things to try
+
+1. "Ask mistral to review this plan: is every step needed, and what would you cut?"
+2. "Have codex review the function I just wrote, at high effort, and tell me whether you agree with its review."
+3. "Compare codex, vibe and a local model on this prompt: write a Python function that parses an ISO 8601 date without any library."
+
+If a call fails, [the install guide](docs/install-on-a-new-mac.md#when-something-goes-wrong) lists the usual causes.
 
 ## Your files
 
